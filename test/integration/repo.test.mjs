@@ -48,14 +48,17 @@ describe('the repository', () => {
     );
   });
 
-  it('pins slicc-shared-web and its tools exactly, on the 2.x line from 2.12.0', () => {
+  it('pins slicc-shared-web and its tools exactly, on the 3.x line from 3.3.2', () => {
     for (const [name, version] of Object.entries(pkg.devDependencies)) {
       assert.match(version, /^(npm:@[\w-]+\/[\w-]+@)?\d+\.\d+\.\d+(-[\w.]+)?$/, name);
     }
-    const [major, minor] = pkg.devDependencies['@ai-ecoverse/slicc-shared-web']
+    const [major, minor, patch] = pkg.devDependencies['@ai-ecoverse/slicc-shared-web']
       .split('.')
       .map(Number);
-    assert.ok(major === 2 && minor >= 12, 'windows-test needs slicc-shared-web 2.12.0 or later');
+    assert.ok(
+      major === 3 && (minor > 3 || (minor === 3 && patch >= 2)),
+      'the release job needs Node 26.13 and the pipeline needs its fixes from slicc-shared-web 3.3.2'
+    );
     const lefthook = read('lefthook.yml');
     assert.match(lefthook, /^assert_lefthook_installed: true$/m);
     assert.match(lefthook, /node_modules\/@ai-ecoverse\/slicc-shared-web\/lefthook\.yml$/m);
@@ -157,9 +160,9 @@ describe('the repository', () => {
       encoding: 'utf8',
     });
     assert.equal(pack.status, 0, pack.stderr);
-    const files = JSON.parse(pack.stdout)[0]
-      .files.map((file) => file.path)
-      .sort();
+    const packed = JSON.parse(pack.stdout);
+    const [entry] = Array.isArray(packed) ? packed : Object.values(packed);
+    const files = entry.files.map((file) => file.path).sort();
     const expected = [
       'LICENSE',
       'README.md',
