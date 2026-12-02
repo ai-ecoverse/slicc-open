@@ -25,7 +25,13 @@ describe('the repository', () => {
     assert.deepEqual(uses, [
       `ai-ecoverse/slicc-shared-web/.github/workflows/pipeline.yml@v${pkg.devDependencies['@ai-ecoverse/slicc-shared-web']}`,
     ]);
-    assert.match(ci, /^\s*secrets: inherit$/m);
+    assert.doesNotMatch(ci, /secrets:\s*inherit/);
+    const secrets = /^ {4}secrets:\n((?: {6}.*\n)+)/m.exec(ci)?.[1];
+    assert.equal(
+      secrets,
+      '      AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}\n'
+    );
+    assert.equal([...ci.matchAll(/secrets\./g)].length, 1);
     assert.doesNotMatch(ci, /runs-on|workflow_dispatch|schedule|#/);
     for (const scope of [
       'contents',
