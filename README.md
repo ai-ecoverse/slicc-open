@@ -2,7 +2,7 @@
 
 `open` and `xdg-open` for SLICC, and `scopen` for every machine.
 
-In SLICC, `open https://example.com` opens a browser tab, `open site/index.html` shows a file from SLICC's file system in a tab, `open -d report.pdf` downloads it to your computer, and `open -v chart.png` shows the image inline to the agent. On macOS, Linux and Windows, `scopen` hands off to the platform's own opener (`open`, `xdg-open` or `Start-Process`) with the same options, so a script or an agent can use one command everywhere.
+In SLICC, `open https://example.com` opens a browser tab, `open site/index.html` shows a file from SLICC's file system in a tab, `open -d report.pdf` downloads it to your computer, and `open -v chart.png` shows the image inline to the agent. On macOS, Linux and Windows, `scopen` hands off to the platform's own opener (`open`, `xdg-open` or `Start-Process`) with the same option names, and a usage error where the platform can't do one, so a script or an agent can use one command everywhere.
 
 SLICC runs in the browser, so there is no desktop to hand a file to. slicc-open gives SLICC the `open` and `xdg-open` that scripts and agents expect, answered by seven's page. `scopen` is the same command under a name that never clashes: in SLICC it is `open`, and on a host it leaves the host's own `open` and `xdg-open` alone.
 
