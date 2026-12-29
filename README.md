@@ -87,7 +87,7 @@ The commands are small shell scripts that run in [slicc-kernel](https://github.c
 - **Images** (`-v`) don't need the page. `open` checks that the file is a PNG, JPEG, GIF or WebP image and prints `<img:/absolute/path>`; [slicc-agent](https://github.com/ai-ecoverse/slicc-agent) 7.7.0 or later turns that line into an inline image for the agent.
 - **Followers** open tabs and start downloads in their own browser, not the leader's.
 
-seven opens URLs from slicc-bios 1.43.0 on. Showing files, downloading and revealing need a slicc-bios release that adds them; until then they fail with an error.
+URLs work from slicc-bios 1.43.0 on, and showing files and downloads from SLICC 3.42.0 on. Revealing a file (`-R`) isn't supported yet and fails with an error.
 
 `open` prints one line per target (`opened https://example.com`, `downloaded report.pdf`), and a refusal prints the page's reason. `open`, `xdg-open` and `scopen` are always the SLICC commands in SLICC: the package's Node script for hosts never shadows them.
 
@@ -149,7 +149,7 @@ On Windows, quote an argument that contains a comma (`scopen 'https://x/?a=1,2'`
 - **seven asks first.** A program in SLICC can't open a page without the user's say-so, unless the user just typed the command in seven's tab, and it can never open seven's own pages or the vault.
 - **Your permissions, your files.** `open` reads files as the user running it, and a file shown in a tab can't reach the rest of the file system.
 - **No shell on a host.** `scopen` runs the platform's tool with a fixed argument list, so no URL or file name is ever interpreted by a shell. On Windows, the PowerShell script is fixed and reads its targets as data.
-- **Requirements:** slicc-kernel 1.153.0 or later, slicc-bios 1.43.0 or later for URLs, slicc-agent 7.7.0 or later for inline images, and Node 24 or later on a host.
+- **Requirements:** slicc-kernel 1.153.0 or later, slicc-bios 1.43.0 or later for URLs, SLICC 3.42.0 or later for showing files and downloads, slicc-agent 7.7.0 or later for inline images, and Node 24 or later on a host.
 
 ## Development
 
