@@ -1,5 +1,7 @@
 # slicc-open
 
+![Sliccy, a felt ice-cream cone, watches a round stone door roll open and golden light pour out of a cave](https://raw.githubusercontent.com/ai-ecoverse/slicc-open/main/docs/hero.webp)
+
 `open` and `xdg-open` for SLICC, and `scopen` for every machine.
 
 In SLICC, `open https://example.com` opens a browser tab, `open site/index.html` shows a file from SLICC's file system in a tab, `open -d report.pdf` downloads it to your computer, and `open -v chart.png` shows the image inline to the agent. On macOS, Linux and Windows, `scopen` hands off to the platform's own opener (`open`, `xdg-open` or `Start-Process`). It takes the same option names everywhere, and gives a usage error where the platform can't do one, so a script or an agent can use one command on every machine.
